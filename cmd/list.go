@@ -6,6 +6,8 @@ package cmd
 import (
 	"encoding/json"
 	"fmt"
+	"taskTracker/internal/model"
+	"taskTracker/internal/storage"
 
 	"github.com/spf13/cobra"
 )
@@ -16,13 +18,13 @@ var listCmd = &cobra.Command{
 	Short: "A brief description of your command",
 	Args:  cobra.MaximumNArgs(1),
 	Run: func(cmd *cobra.Command, args []string) {
-		data, err := readFile()
+		data, err := storage.ReadFile()
 		if err != nil {
 			fmt.Println("error with read file")
 			return
 		}
 
-		var tasks []task
+		var tasks []model.Task
 
 		err = json.Unmarshal(data, &tasks)
 		if err != nil {

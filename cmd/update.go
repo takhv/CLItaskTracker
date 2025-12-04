@@ -8,6 +8,9 @@ import (
 	"fmt"
 	"strconv"
 
+	"taskTracker/internal/model"
+	"taskTracker/internal/storage"
+
 	"github.com/spf13/cobra"
 )
 
@@ -17,13 +20,13 @@ var updateCmd = &cobra.Command{
 	Short: "Update task",
 	Args:  cobra.ExactArgs(2),
 	Run: func(cmd *cobra.Command, args []string) {
-		data, err := readFile()
+		data, err := storage.ReadFile()
 		if err != nil {
 			fmt.Println("error with read file")
 			return
 		}
 
-		var tasks []task
+		var tasks []model.Task
 
 		err = json.Unmarshal(data, &tasks)
 		if err != nil {
@@ -41,7 +44,7 @@ var updateCmd = &cobra.Command{
 			}
 		}
 
-		makeJSONandWrite(tasks)
+		storage.MakeJSONandWrite(tasks)
 		fmt.Println("updated")
 	},
 }

@@ -1,20 +1,21 @@
 /*
 Copyright © 2025 takhv <takhvzz1@mail.ru>
 */
-package cmd
+package storage
 
 import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"taskTracker/internal/model"
 )
 
-func readFile() ([]byte, error) {
+func ReadFile() ([]byte, error) {
 	_, err := os.Stat("data.json")
 	if os.IsNotExist(err) {
 		os.Create("data.json")
 
-		emptyArr := []task{}
+		emptyArr := []model.Task{}
 		data, err := json.MarshalIndent(emptyArr, "", "\t")
 		if err != nil {
 			return nil, err
@@ -30,7 +31,7 @@ func readFile() ([]byte, error) {
 	return data, nil
 }
 
-func makeJSONandWrite(tasks []task) {
+func MakeJSONandWrite(tasks []model.Task) {
 	data, err := json.MarshalIndent(tasks, "", "\t")
 	if err != nil {
 		return

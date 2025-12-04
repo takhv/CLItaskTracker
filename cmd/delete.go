@@ -7,6 +7,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"strconv"
+	"taskTracker/internal/model"
+	"taskTracker/internal/storage"
 
 	"github.com/spf13/cobra"
 )
@@ -17,13 +19,13 @@ var deleteCmd = &cobra.Command{
 	Short: "Delete task by ID",
 	Args:  cobra.ExactArgs(1),
 	Run: func(cmd *cobra.Command, args []string) {
-		data, err := readFile()
+		data, err := storage.ReadFile()
 		if err != nil {
 			fmt.Println("error with read file")
 			return
 		}
 
-		var tasks []task
+		var tasks []model.Task
 
 		err = json.Unmarshal(data, &tasks)
 		if err != nil {
@@ -41,7 +43,7 @@ var deleteCmd = &cobra.Command{
 			}
 		}
 
-		makeJSONandWrite(tasks)
+		storage.MakeJSONandWrite(tasks)
 		fmt.Println("deleted")
 	},
 }

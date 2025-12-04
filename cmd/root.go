@@ -5,18 +5,9 @@ package cmd
 
 import (
 	"os"
-	"time"
 
 	"github.com/spf13/cobra"
 )
-
-type task struct {
-	Id          int
-	Description string
-	Status      string
-	CreatedAt   time.Time
-	UpdatedAt   time.Time
-}
 
 // rootCmd represents the base command when called without any subcommands
 var rootCmd = &cobra.Command{
