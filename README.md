@@ -1,6 +1,9 @@
 # Task Tracker CLI
 Простой консольный трекер задач на Golang с использованием библиотеки Cobra
 
+## ТЗ
+https://roadmap.sh/projects/task-tracker
+
 ## Установка
 ### Требования
 * Go 1.16 или выше
